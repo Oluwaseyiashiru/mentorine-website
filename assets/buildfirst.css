@@ -192,8 +192,7 @@ html[data-theme="night"] .bf-mod.join .bf-num{color:#0F1A13}
 .bf-navlink:hover{color:var(--navy)}
 
 /* Footer */
-.bf .footer{margin-top:0;padding:1.8rem 0 2.4rem;color:var(--ink-soft)}
-.bf .footer .wrap{gap:.6rem 1.4rem}
+.bf .footer{margin-top:0;color:var(--ink-soft)}
 
 /* Override the house "tumble" on cards here: lists of cards should sit still */
 .bf .card:hover,.bf .bf-card:hover{transform:none;box-shadow:var(--bf-shadow)}
