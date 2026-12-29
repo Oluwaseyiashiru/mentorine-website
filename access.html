@@ -69,7 +69,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
         <div style="position:relative"><input id="eCode" name="erj-access-code" type="password" class="code-input" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••••" style="padding-right:4.6rem;display:block">
         <button type="button" id="eShow" aria-label="Show code" style="position:absolute;right:.4rem;top:0;bottom:0;display:flex;align-items:center;background:none;border:0;color:var(--navy);font:500 .8rem 'DM Sans',sans-serif;cursor:pointer;padding:0 .7rem">Show</button></div></div>
       <div class="field"><label for="eCourse">Course to start with (switch any time)</label><select id="eCourse"></select></div>
-      <button class="btn" type="submit" style="width:100%;justify-content:center">Activate my 3 months <span class="arr">→</span></button>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Send my ERJ code <span class="arr">→</span></button>
     </form>
     <form id="bfForm" novalidate hidden>
       <div class="field"><label for="bName">Full name</label><input id="bName" required autocomplete="name" placeholder="Your full name"></div>
@@ -91,7 +91,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 <a class="chip-float" href="#" data-live="off" aria-label="Chat with admissions" title="Chat with admissions">✆</a>
 
 
-<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span>
+<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 The Mentorine School by Ona Services Ltd. All rights reserved.</span>
     <span class="soc"><a href="https://www.instagram.com/thementorineschool" target="_blank" rel="noopener" aria-label="The Mentorine School on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg></a><a href="https://www.facebook.com/thementorineschool" target="_blank" rel="noopener" aria-label="The Mentorine School on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.4-1.7 1.8-1.7h1.5V4.2S15.5 4 14.2 4c-2.7 0-4.4 1.6-4.4 4.5v2.3H6.9V14h2.9v8h3.7Z"/></svg></a></span></div></footer>
 <script src="assets/app.js"></script>
 <script src="assets/buildfirst-course.js"></script>
@@ -150,7 +150,7 @@ if (viaGift) {
   location.replace('dashboard.html');
 } else if (viaErj) {
   document.getElementById('gateTitle').innerHTML = 'ERJ students: <em class="ac">activate here</em>.';
-  document.getElementById('gateSub').innerHTML = 'Use the same code you use on your ERJ Foundation dashboard. You get 3 months with every course, free.';
+  document.getElementById('gateSub').innerHTML = 'Use the same code you use on your ERJ Foundation dashboard. You get 3 months with every course, free. We check your code first, then email you.';
   document.getElementById('gateHint').innerHTML = 'No code yet? Ask ERJ admissions on WhatsApp.';
   document.getElementById('gateForm').hidden = true;
   document.getElementById('erjForm').hidden = false;
@@ -263,10 +263,14 @@ document.getElementById('erjForm').addEventListener('submit', function(e){
   function err(t){ errEl.textContent = t; errEl.style.display = 'block'; }
   if (!name || !/^\S+@\S+\.\S+$/.test(email)) return err('Please fill in your name and a valid email.');
   if (!chk.ok) return err(chk.why);
-  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Activating…';
+  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Sending…';
   MS.activateErj({ name:name, email:email, code:chk.code, cohort:chk.cohort, course:document.getElementById('eCourse').value })
-    .then(function(){ location.href = 'dashboard.html'; },
-          function(){ btn.disabled = false; btn.innerHTML = btn.dataset.label; err("We couldn't activate that code. Please check it, or chat with us on WhatsApp."); });
+    .then(function(r){
+      if (!r.pending) { location.href = 'login.html'; return; }
+      document.getElementById('gateTitle').textContent = 'We have your details.';
+      document.getElementById('gateSub').textContent = 'We check every ERJ code by hand. When your courses open, we will email ' + email + '. Then sign in with that email.';
+      document.getElementById('erjForm').hidden = true;
+    }, function(){ btn.disabled = false; btn.innerHTML = btn.dataset.label; err("We couldn't send your details. Please try again, or chat with us on WhatsApp."); });
 });
 
 document.getElementById('gateForm').addEventListener('submit', function(e){
