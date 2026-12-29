@@ -3025,12 +3025,20 @@ window.MS = (function () {
       var a = e.target.closest("a[data-q]");
       if (a && navigator.clipboard) { try { navigator.clipboard.writeText(a.getAttribute("data-q")); } catch (er) {} }
     });
+    var fan = document.getElementById("fan");   // home page only: WhatsApp, Instagram and Facebook behind one button
+    function openFan(on) { fan.classList.toggle("on", on); chip.setAttribute("aria-expanded", on); }
+    if (fan) document.getElementById("fanWa").addEventListener("click", function (e) {
+      e.preventDefault(); openFan(false); pop.style.display = "block";
+    });
     chip.addEventListener("click", function (e) {
       e.preventDefault();
+      if (fan && pop.style.display === "none") return openFan(!fan.classList.contains("on"));
       pop.style.display = pop.style.display === "none" ? "block" : "none";
     });
     document.addEventListener("click", function (e) {
-      if (!pop.contains(e.target) && !chip.contains(e.target)) pop.style.display = "none";
+      if (chip.contains(e.target) || (fan && fan.contains(e.target))) return;
+      if (!pop.contains(e.target)) pop.style.display = "none";
+      if (fan) openFan(false);
     });
   }
 

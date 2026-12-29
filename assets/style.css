@@ -221,7 +221,3 @@ html[data-theme="night"] .chip-float{color:#14120F}
 .bfs dd{margin:0;font-size:.85rem;color:var(--ink-soft);line-height:1.45}
 @media(max-width:640px){.bfs-g{grid-template-columns:1fr}.bfs dl div{padding:.8rem .7rem}}
 
-/* Instagram and Facebook: home page only */
-.soc{display:inline-flex;gap:.3rem}
-.soc a{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink-soft)}
-.soc a:hover,.soc a:focus-visible{color:var(--accent)}
