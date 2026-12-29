@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /backend/
+
+Sitemap: https://thementorineschool.com/sitemap.xml
