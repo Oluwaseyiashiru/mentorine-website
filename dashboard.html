@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard — The Mentorine School</title>
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Dashboard — The Mentorine School by Ona Services">
+<meta property="og:description" content="Your student dashboard at The Mentorine School by Ona Services.">
+<meta property="og:image" content="assets/og/page-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/og/page-home.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.dash-head{padding:clamp(2.4rem,6vw,3.6rem) 0 1.6rem}
+.dash-head h1{font-size:clamp(2rem,5.5vw,3rem)}
+.dash-head .sub{color:var(--ink-soft);margin-top:.6rem;font-size:.95rem}
+.dash-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+
+.progress-strip{
+  display:flex;align-items:center;gap:1.2rem;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:1.1rem 0;margin:1.6rem 0 2.2rem;flex-wrap:wrap;
+}
+.pct{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:500;font-variant-numeric:tabular-nums}
+.pbar{flex:1;min-width:180px;height:4px;background:var(--line-soft);border-radius:var(--r-pill);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .6s cubic-bezier(.22,.61,.36,1)}
+.pnote{font-size:.8rem;color:var(--ink-faint);letter-spacing:1.5px;text-transform:uppercase}
+
+.lesson{display:flex;gap:1rem;align-items:flex-start;margin-bottom:.8rem}
+.lesson .tick{
+  flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:var(--r-pill);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;
+  color:transparent;transition:.2s;margin-top:.2rem;background:var(--card);
+}
+.lesson.done .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+.lesson .body{flex:1}
+.lesson h3{font-size:1.05rem;font-weight:400;letter-spacing:-.2px}
+.lesson.done h3{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--line)}
+.lesson p{font-size:.85rem;color:var(--ink-faint);margin-top:.2rem}
+.lesson details{margin-top:.4rem}
+.lesson summary{cursor:pointer;font-size:.82rem;color:var(--accent);list-style:none}
+.lesson ul{list-style:none;margin-top:.5rem}
+.lesson li{font-size:.86rem;color:var(--ink-soft);padding:.25rem 0}
+.lesson li::before{content:"—";color:var(--accent);margin-right:.6rem}
+
+.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.other{display:flex;flex-direction:column;gap:.5rem}
+.other h3{font-size:1.02rem;font-weight:400}
+.other .meta{font-size:.78rem;color:var(--ink-faint)}
+.other .row{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;margin-top:auto;border-top:1px solid var(--line-soft)}
+</style>
+<script>
+  window.LIVELINESS = { accent: "#0D8C4F", distance: 14, duration: 900, stagger: 80 };
+</script>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <svg class="wm-logo" viewBox="0 0 480 149" width="97" height="30" aria-hidden="true"><use href="assets/wordmark.svg#name"/></svg>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#course">My Course</a>
+      <a href="#explore">Explore Tracks</a>
+      <a href="index.html#pricing">Pricing</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" href="#" id="logoutBtn">Log out</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="dash-head" id="course">
+  <div class="wrap">
+    <div class="kicker">Student Dashboard</div>
+    <h1 id="hello">Welcome.</h1>
+    <p class="sub" id="courseLine"></p>
+    <div class="dash-meta" id="dashMeta"></div>
+    <div class="progress-strip">
+      <span class="pct" id="pct">0%</span>
+      <div class="pbar"><i id="pbarFill"></i></div>
+      <span class="pnote" id="pnote">0 of 0 modules complete</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kicker">Your modules — tap the circle to mark complete</div>
+  <div id="lessons"></div>
+
+  <section class="section" id="explore">
+    <div class="section-head">
+      <div class="kicker">Explore Other Tracks</div>
+      <h2 style="font-size:clamp(1.6rem,4vw,2.2rem)">Locked, but the <em class="ac">syllabi</em> are open.</h2>
+      <p>Every other track stays locked until you register for it — but you can study any syllabus before deciding. Track switches are free within your first 14 days.</p>
+    </div>
+    <div class="other-grid" id="otherGrid" data-live="off"></div>
+  </section>
+</main>
+
+<footer class="footer" data-live="off">
+  <div class="wrap">
+    <span>Mentorine School by Ona Services — building the workforce of tomorrow, today.<br>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span>
+    <a class="link-quiet" href="index.html">← Back to home</a>
+    <span class="soc"><a href="https://www.instagram.com/thementorineschool" target="_blank" rel="noopener" aria-label="The Mentorine School on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg></a><a href="https://www.facebook.com/thementorineschool" target="_blank" rel="noopener" aria-label="The Mentorine School on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.4-1.7 1.8-1.7h1.5V4.2S15.5 4 14.2 4c-2.7 0-4.4 1.6-4.4 4.5v2.3H6.9V14h2.9v8h3.7Z"/></svg></a></span>
+  </div>
+</footer>
+
+<a class="chip-float" href="#" data-live="off" aria-label="Chat with admissions" title="Chat with admissions">✆</a>
+
+<script src="assets/app.js"></script>
+<script>
+MS.initTheme(); MS.initChat();
+
+var student = MS.session();
+if (!student) location.href = 'login.html';
+else {
+  var track = MS.findTrack(student.course);
+  var syl = MS.getSyllabus(student.course);
+
+  document.getElementById('hello').innerHTML =
+    'Welcome back, <em class="ac">' + student.name.split(' ')[0] + '</em>.';
+  var st = MS.codeStatus(), partner = student.allCourses && st.state === 'active';
+  var statusLine = partner ? (student.tier || 'Partner') + ' — every course is open to you' + (student.codeDays >= 999 ? ', for life.' : ' (' + st.daysLeft + ' days left).') :
+    student.trialStarted && st.state === 'active' ? 'Free Starter — ' + st.daysLeft + ' day' + (st.daysLeft === 1 ? '' : 's') + ' left.' :
+    student.trialStarted && st.state === 'expired' ? 'Your free 7 days are over. Thank you for learning with us!' :
+    student.tier + '.';
+  document.getElementById('courseLine').textContent =
+    'Current course: ' + (track ? track.name : student.course) + ' · ' + statusLine;
+  document.getElementById('dashMeta').innerHTML =
+    (st.state === 'active' ? '<span class="badge open">● Course unlocked</span>' : '<span class="badge locked">🔒 Locked</span>') +
+    (partner ? '' : '<a class="badge open" style="text-decoration:none" href="index.html#pricing">★ Partner with us — every course</a>') +
+    (track ? '<span class="badge">'+track.courses+'</span><span class="badge">'+track.duration+'</span>' : '') +
+    '<a class="badge" style="text-decoration:none" href="syllabus/'+student.course+'/">View full syllabus</a>' +
+    (track && track.training
+      ? '<a class="badge open" style="text-decoration:none" href="access.html?course='+student.course+'">'+
+        (student.codeVerified ? '▸ Open training portal' : '🔑 Enter access code → training portal')+'</a>'
+      : '');
+
+  /* ---- lessons with progress ---- */
+  var lessonsEl = document.getElementById('lessons');
+  function render(){
+    var prog = MS.getProgress(student.course);
+    var total = syl.modules.length, done = 0;
+    lessonsEl.innerHTML = syl.modules.map(function(m, i){
+      var isDone = !!prog[i]; if (isDone) done++;
+      return '<div class="card lesson'+(isDone?' done':'')+'" data-i="'+i+'">'+
+        '<span class="tick" role="button" aria-label="Mark module complete">✓</span>'+
+        '<div class="body"><h3>'+m.title+'</h3>'+
+        '<p>'+m.items.length+' lessons in this module</p>'+
+        '<details><summary>Show lessons</summary><ul>'+
+          m.items.map(function(it){return '<li>'+it+'</li>';}).join('')+
+        '</ul></details></div></div>';
+    }).join('');
+    var pct = total ? Math.round(done/total*100) : 0;
+    document.getElementById('pct').textContent = pct + '%';
+    document.getElementById('pbarFill').style.width = pct + '%';
+    document.getElementById('pnote').textContent = done + ' of ' + total + ' modules complete';
+  }
+  lessonsEl.addEventListener('click', function(e){
+    var t = e.target.closest('.tick'); if(!t) return;
+    var card = t.closest('.lesson'); var i = card.dataset.i;
+    MS.setProgress(student.course, i, !card.classList.contains('done'));
+    render();
+  });
+  render();
+
+  /* ---- other tracks (locked) ---- */
+  document.getElementById('otherGrid').innerHTML = MS.allTracks()
+    .filter(function(t){ return t.slug !== student.course; })
+    .map(function(t){
+      var open = partner && t.training;
+      return '<article class="card other">'+
+        '<h3>'+t.name+'</h3>'+
+        '<span class="meta">'+t.courses+' · '+t.duration+'</span>'+
+        '<div class="row">'+(open ? '<a class="badge open" style="text-decoration:none" href="access.html?course='+t.slug+'">▸ Open course</a>'
+                                  : '<span class="badge locked">🔒 '+(partner ? 'Coming soon' : 'Partners only')+'</span>')+
+        '<a class="link-quiet" href="syllabus/'+t.slug+'/">View syllabus</a></div>'+
+      '</article>';
+    }).join('');
+  // ensure dynamically-injected track cards are visible (not stuck in pre-reveal state)
+  document.querySelectorAll('#otherGrid .card.other').forEach(function(c){
+    c.style.opacity = '1'; c.style.transform = 'none';
+  });
+  if (window.Liveliness && window.Liveliness.refresh) { try { window.Liveliness.refresh(); } catch(e){} }
+
+  document.getElementById('logoutBtn').addEventListener('click', function(e){
+    e.preventDefault(); MS.logout(); location.href = 'index.html';
+  });
+}
+</script>
+<script src="assets/buildfirst-course.js"></script>
+<script>BF.banner("");</script>
+<script src="assets/liveliness.js" defer></script>
+</body>
+</html>

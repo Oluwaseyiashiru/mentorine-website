@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Access — The Mentorine School</title>
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Access Your Training — The Mentorine School by Ona Services">
+<meta property="og:description" content="Enter your access code to unlock your training portal at The Mentorine School.">
+<meta property="og:image" content="assets/og/page-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/og/page-home.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.gate-shell{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:clamp(2rem,6vw,4rem) 1.2rem}
+.gate-card{width:100%;max-width:440px;padding:clamp(1.8rem,5vw,2.6rem)}
+.gate-card h1{font-size:clamp(1.7rem,5vw,2.2rem);margin-bottom:.5rem}
+.gate-card .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.6rem}
+.code-input{font-family:'Cinzel',serif;letter-spacing:3px;text-transform:uppercase;text-align:center;font-size:1.05rem !important}
+.err{display:none;font-size:.85rem;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:1.1rem;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <svg class="wm-logo" viewBox="0 0 480 149" width="97" height="30" aria-hidden="true"><use href="assets/wordmark.svg#name"/></svg>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" href="dashboard.html">My Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<div class="gate-shell">
+  <div class="card gate-card">
+    <div class="kicker">Unique Access Code</div>
+    <h1 id="gateTitle">Unlock your <em class="ac">training portal</em>.</h1>
+    <p class="sub" id="gateSub">Enter the unique access code issued by admissions after your payment is confirmed. It unlocks your course's full training pages.</p>
+    <div class="err" id="gateErr">That code doesn't match. Check it carefully — or chat with admissions if you haven't received yours.</div>
+    <form id="gateForm" novalidate>
+      <div class="field">
+        <label for="gCode">Access code</label>
+        <input type="text" id="gCode" class="code-input" required placeholder="MS-XXXX-XXXX" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Verify &amp; enter <span class="arr">→</span></button>
+    </form>
+    <form id="erjForm" novalidate hidden>
+      <div class="field"><label for="eName">Full name</label><input id="eName" required autocomplete="name" placeholder="Your full name"></div>
+      <div class="field"><label for="eEmail">Email</label><input id="eEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="eCode">Your ERJ dashboard code</label>
+        <div style="position:relative"><input id="eCode" name="erj-access-code" type="password" class="code-input" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••••" style="padding-right:4.6rem;display:block">
+        <button type="button" id="eShow" aria-label="Show code" style="position:absolute;right:.4rem;top:0;bottom:0;display:flex;align-items:center;background:none;border:0;color:var(--navy);font:500 .8rem 'DM Sans',sans-serif;cursor:pointer;padding:0 .7rem">Show</button></div></div>
+      <div class="field"><label for="eCourse">Course to start with (switch any time)</label><select id="eCourse"></select></div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Activate my 3 months <span class="arr">→</span></button>
+    </form>
+    <form id="bfForm" novalidate hidden>
+      <div class="field"><label for="bName">Full name</label><input id="bName" required autocomplete="name" placeholder="Your full name"></div>
+      <div class="field"><label for="bEmail">Email (the one you signed up with)</label><input id="bEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="bCode">Your Build First access code</label><input id="bCode" class="code-input" required autocomplete="off" spellcheck="false" placeholder="MS-XXXX-60-BFXX-XXXX"></div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Open my course <span class="arr">→</span></button>
+    </form>
+    <form id="giftForm" novalidate hidden>
+      <div class="field"><label for="xName">Full name</label><input id="xName" required autocomplete="name" placeholder="Your full name"></div>
+      <div class="field"><label for="xEmail">Email (the one you paid with)</label><input id="xEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="xCourse">Your gift course</label><select id="xCourse"></select></div>
+      <div class="field"><label for="xCode">Your gift pass</label><input id="xCode" class="code-input" required autocomplete="off" spellcheck="false" placeholder="MS-XXXX-334-XXXX-XXXX"></div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Open my gift course <span class="arr">→</span></button>
+    </form>
+    <p id="gateHint" style="font-size:.78rem;color:var(--ink-faint);margin-top:1rem;text-align:center">Codes are issued once per student per course. Need yours? Chat with admissions via the ✆ button.</p>
+  </div>
+</div>
+
+<a class="chip-float" href="#" data-live="off" aria-label="Chat with admissions" title="Chat with admissions">✆</a>
+
+
+<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span>
+    <span class="soc"><a href="https://www.instagram.com/thementorineschool" target="_blank" rel="noopener" aria-label="The Mentorine School on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg></a><a href="https://www.facebook.com/thementorineschool" target="_blank" rel="noopener" aria-label="The Mentorine School on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.4-1.7 1.8-1.7h1.5V4.2S15.5 4 14.2 4c-2.7 0-4.4 1.6-4.4 4.5v2.3H6.9V14h2.9v8h3.7Z"/></svg></a></span></div></footer>
+<script src="assets/app.js"></script>
+<script src="assets/buildfirst-course.js"></script>
+<script src="https://everythingremotejob.com/erj-passcode.js" defer></script>
+<script>
+MS.initTheme(); MS.initChat();
+var params = new URLSearchParams(location.search);
+var viaErj = params.get('via') === 'erj';
+var viaBf = params.get('via') === 'buildfirst';
+var viaGift = params.get('via') === 'gift';
+var student = MS.session();
+if (!student && !viaErj && !viaBf && !viaGift) location.replace('login.html');
+var course = params.get('course') || (student && student.course);
+var track = MS.findTrack(course);
+var syl = course && MS.getSyllabus(course);
+var trainingUrl = (track && track.training) || (syl && syl.training);
+
+var bfCode = (params.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+var bfCourse = BF.courseForCode(bfCode);
+if (viaGift) {
+  /* Christmas Gift pass 2027: one form signs in and opens the one gift course. */
+  document.querySelector('.kicker').textContent = 'Christmas Gift 2027';
+  document.getElementById('gateTitle').innerHTML = 'Open your <em class="ac">gift course</em>.';
+  document.getElementById('gateSub').innerHTML = 'Use the email you paid with. Your pass opens one course, from 1 January to 1 December 2027.';
+  document.getElementById('gateHint').innerHTML = 'No pass yet? It is sent to the email you paid with. Check your spam folder too. <a class="link-quiet" href="YourGiftforChristmas/">About the gift →</a>';
+  document.getElementById('gateForm').hidden = true;
+  document.getElementById('giftForm').hidden = false;
+  var xc = document.getElementById('xCourse');
+  xc.innerHTML = '<option value="">Choose your gift course</option>' + MS.CATALOGUE.map(function(c){ return '<optgroup label="'+c.label+'">' + c.tracks.map(function(t){ return '<option value="'+t.slug+'">'+t.name+'</option>'; }).join('') + '</optgroup>'; }).join('');
+  if (course && MS.findTrack(course)) xc.value = course;
+  var xCodeP = (params.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (xCodeP) document.getElementById('xCode').value = xCodeP;
+  var xEmailP = params.get('email');
+  if (xEmailP) document.getElementById('xEmail').value = xEmailP;
+  else if (student) document.getElementById('xEmail').value = student.email || '';
+  if (student) document.getElementById('xName').value = student.name || '';
+} else if (viaBf && student && BF.isPilot(student) && BF.bySlug(student.course) && MS.codeStatus().state === 'active' &&
+    (!bfCourse || bfCourse.slug === student.course)) {
+  location.replace(BF.homeFor(BF.bySlug(student.course)));
+} else if (viaBf) {
+  /* Build First pilot: one form registers (or signs in) and activates the pilot code. */
+  document.querySelector('.kicker').textContent = 'Build First pilot';
+  document.getElementById('gateTitle').innerHTML = 'Open your <em class="ac">pilot course</em>.';
+  document.getElementById('gateSub').innerHTML = 'Use the same email you signed up with. Your access code is in your approval email.' +
+    (bfCourse ? ' This code opens <strong>' + bfCourse.name + '</strong>.' : '');
+  document.getElementById('gateHint').innerHTML = 'No code yet? Your code arrives by email once your place is approved.';
+  document.getElementById('gateForm').hidden = true;
+  document.getElementById('bfForm').hidden = false;
+  if (bfCode) document.getElementById('bCode').value = bfCode;
+  if (student) { document.getElementById('bName').value = student.name || ''; document.getElementById('bEmail').value = student.email || ''; }
+} else if (!viaErj && student && course && MS.isUnlocked(course) && trainingUrl) {
+  if (student.course !== course) MS.switchCourse(course);
+  location.replace(trainingUrl);
+} else if (!viaErj && student && (!trainingUrl || (student.course !== course && !student.allCourses))) {
+  // no training portal for this course, or not their course
+  location.replace('dashboard.html');
+} else if (viaErj) {
+  document.getElementById('gateTitle').innerHTML = 'ERJ students: <em class="ac">activate here</em>.';
+  document.getElementById('gateSub').innerHTML = 'Use the same code you use on your ERJ Foundation dashboard. You get 3 months with every course, free.';
+  document.getElementById('gateHint').innerHTML = 'No code yet? Ask ERJ admissions on WhatsApp.';
+  document.getElementById('gateForm').hidden = true;
+  document.getElementById('erjForm').hidden = false;
+  document.querySelector('.kicker').textContent = 'ERJ Foundation Training';
+  var ec = document.getElementById('eCourse');
+  ec.innerHTML = MS.CATALOGUE.map(function(c){ return '<optgroup label="'+c.label+'">' + c.tracks.map(function(t){ return '<option value="'+t.slug+'">'+t.name+'</option>'; }).join('') + '</optgroup>'; }).join('');
+  if (course && MS.findTrack(course)) ec.value = course;
+  if (student) { document.getElementById('eName').value = student.name || ''; document.getElementById('eEmail').value = student.email || ''; }
+} else if (student && student.trialStarted && MS.codeStatus().state === 'expired') {
+  document.getElementById('gateTitle').innerHTML = 'Your free 7 days <em class="ac">are up</em>.';
+  document.getElementById('gateSub').innerHTML = 'Thank you for learning with us. <a class="link-quiet" href="index.html#pricing">Become a partner</a> to open every course again — then enter the code we email you here.';
+} else if (track) {
+  document.getElementById('gateSub').innerHTML =
+    'Enter the unique access code for <strong>' + track.name + '</strong>, issued by admissions after your payment is confirmed.';
+}
+
+document.getElementById('eShow').addEventListener('click', function(){
+  var i = document.getElementById('eCode'), on = i.type === 'password';
+  i.type = on ? 'text' : 'password'; this.textContent = on ? 'Hide' : 'Show'; this.setAttribute('aria-label', on ? 'Hide code' : 'Show code');
+});
+/* Christmas Gift pass activation */
+document.getElementById('giftForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var errEl = document.getElementById('gateErr'); errEl.style.display = 'none';
+  function err(t){ errEl.textContent = t; errEl.style.display = 'block'; }
+  var name = document.getElementById('xName').value.trim(), email = document.getElementById('xEmail').value.trim().toLowerCase();
+  var slug = document.getElementById('xCourse').value;
+  var code = document.getElementById('xCode').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!name || !/^\S+@\S+\.\S+$/.test(email)) return err('Please fill in your name and a valid email.');
+  if (!slug) return err('Please choose the course your pass is for.');
+  if (!MS.isGiftCode(code)) return err("That doesn't look like a gift pass. Copy it from your message. It looks like MS-XXXX-334-XXXX-XXXX.");
+  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Opening…';
+  MS.activateGift({ name:name, email:email, course:slug, code:code }).then(function(){
+    var t = MS.findTrack(slug), sy = MS.getSyllabus(slug);
+    location.href = (t && t.training) || (sy && sy.training) || 'dashboard.html';
+  }, function(x){
+    btn.disabled = false; btn.innerHTML = btn.dataset.label;
+    var why = x && x.code;
+    err(why === 'notyet' ? 'Your pass is ready, but gift courses open on 1 January 2027. Come back then. Your pass will work straight away.' :
+        why === 'expired' ? 'This gift pass ended on 1 December 2027.' :
+        why === 'wrongtrack' ? 'This pass is for a different course. Choose the course named in your pass message.' :
+        why === 'giftmismatch' ? "This pass doesn't match that email and course. Use the exact email you paid with, check the course, and copy the pass again." :
+        why === 'revoked' ? 'This pass is no longer active. Please chat with admissions on WhatsApp.' :
+        "We couldn't open your course with that pass. Check it, or chat with admissions on WhatsApp.");
+  });
+});
+
+/* Build First pilot activation */
+document.getElementById('bfForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var errEl = document.getElementById('gateErr'); errEl.style.display = 'none';
+  function err(t){ errEl.textContent = t; errEl.style.display = 'block'; }
+  var name = document.getElementById('bName').value.trim(), email = document.getElementById('bEmail').value.trim().toLowerCase();
+  var code = document.getElementById('bCode').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!name || !/^\S+@\S+\.\S+$/.test(email)) return err('Please fill in your name and a valid email.');
+  var p = MS.parseCode(code, email), target = BF.courseForCode(code);
+  if (!p.ok || !target) return err("That doesn't look like a Build First code. Copy it from your approval email. It starts MS- and has -60-BF in it.");
+  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Opening…';
+  function done(){ localStorage.setItem('ms_buildfirst', email); location.href = BF.homeFor(target); }
+  function fail(t){ btn.disabled = false; btn.innerHTML = btn.dataset.label; err(t); }
+
+  // This device may already hold a record for this email: a free 7-day starter, or an
+  // older pilot code for another course (for example a Full-stack code sent before the
+  // pilot gave each student their own course). A pilot code replaces those, keeping progress.
+  var prev = MS.getStudent(), progress = (prev && prev.email === email && prev.progress) || {};
+  var replaceable = prev && prev.email === email && !prev.allCourses &&
+    (prev.accessCode === 'FREE-STARTER' || BF.isPilotCode(prev.accessCode) || !prev.codeVerified || MS.codeStatus().state !== 'active');
+  if (replaceable && prev.course !== target.slug) {
+    prev.course = target.slug; prev.accessCode = ''; prev.codeVerified = false; prev.trialStarted = false;
+    prev.activatedAt = null; prev.expiresAt = null; prev.codeDays = null;
+    localStorage.setItem('ms_student', JSON.stringify(prev));
+  }
+
+  MS.register({ name:name, email:email, course:target.slug, tier:'Build First pilot', plan:'buildfirst', source:'buildfirst' })
+    .then(function(s){
+      var st = MS.codeStatus();
+      // Partners already have every course: just switch to this one.
+      if (s.allCourses && st.state === 'active') { MS.switchCourse(target.slug); return done(); }
+      // Already has a paid code for this same course that is still running: keep it.
+      if (s.course === target.slug && s.codeVerified && st.state === 'active' && s.accessCode !== 'FREE-STARTER' && !BF.isPilotCode(s.accessCode)) return done();
+      if (!s.progress || !Object.keys(s.progress).length) { s.progress = progress; localStorage.setItem('ms_student', JSON.stringify(s)); }
+      return MS.verifyCode(code).then(function(ok){
+        if (ok) return done();
+        var why = MS.lastVerifyReason();
+        fail(why === 'wrongtrack' ? 'This device has a paid account on a different course for that email. Chat with admissions on WhatsApp and we will add your pilot course.' :
+             why === 'revoked' ? 'This code is no longer active. Please contact admissions on WhatsApp.' :
+             why === 'expired' ? 'This code has reached the end of its 60 days. Please contact admissions on WhatsApp.' :
+             "We couldn't open your course with that code. Check it, or chat with admissions on WhatsApp.");
+      });
+    }, function(){ fail('Something went wrong. Please try again.'); });
+});
+
+/* ERJ activation: name + email + ERJ dashboard code */
+function erjCheck(raw){
+  var P = window.ERJPasscode;
+  if (P && P.validate) {
+    var r = P.validate(raw);
+    if (!r.ok) return { ok:false, why: r.reason === 'unknown-cohort' ? 'That code is not for an ERJ cohort we know. Check it on your ERJ dashboard.' : "That doesn't look like your ERJ Foundation code. Copy it from your ERJ dashboard." };
+    if (!r.stages || r.stages.indexOf('stage4') === -1) return { ok:false, why: 'This ERJ code is not for the Foundation Training (Stages 1–4). Use the code from your Foundation dashboard.' };
+    return { ok:true, code:r.code, cohort: r.cohort ? 'Cohort ' + r.cohort.n : (r.legacy ? 'legacy' : '') };
+  }
+  var c = String(raw||'').toUpperCase().replace(/\s+/g,'');
+  return /^ERJM-(CORE|FULL)-\d{4}[A-Z0-9]{2}$/.test(c) ? { ok:true, code:c, cohort:'' } : { ok:false, why: "That doesn't look like your ERJ Foundation code. Copy it from your ERJ dashboard." };
+}
+document.getElementById('erjForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var errEl = document.getElementById('gateErr'); errEl.style.display = 'none';
+  var name = document.getElementById('eName').value.trim(), email = document.getElementById('eEmail').value.trim();
+  var chk = erjCheck(document.getElementById('eCode').value);
+  function err(t){ errEl.textContent = t; errEl.style.display = 'block'; }
+  if (!name || !/^\S+@\S+\.\S+$/.test(email)) return err('Please fill in your name and a valid email.');
+  if (!chk.ok) return err(chk.why);
+  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Activating…';
+  MS.activateErj({ name:name, email:email, code:chk.code, cohort:chk.cohort, course:document.getElementById('eCourse').value })
+    .then(function(){ location.href = 'dashboard.html'; },
+          function(){ btn.disabled = false; btn.innerHTML = btn.dataset.label; err("We couldn't activate that code. Please check it, or chat with us on WhatsApp."); });
+});
+
+document.getElementById('gateForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var btn = e.target.querySelector('button[type=submit]');
+  var errEl = document.getElementById('gateErr');
+  errEl.style.display = 'none';
+  if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Checking…'; }
+  MS.verifyCode(document.getElementById('gCode').value).then(function(ok){
+    if (ok) { location.href = trainingUrl; return; }
+    var why = MS.lastVerifyReason();
+    errEl.textContent =
+      why === 'expired'   ? 'This code has reached the end of its access period. Chat with admissions on WhatsApp to renew.' :
+      why === 'revoked'   ? 'This code is no longer active. Please contact admissions on WhatsApp.' :
+      why === 'wrongtrack'? 'That code belongs to a different track. Check you are on the right course, or chat with admissions.' :
+      why === 'nostudent' ? 'Please register for this track first, then enter your code here.' :
+      why === 'wrongemail'? 'This partner code belongs to a different email. Log in with the email you used on Paystack.' :
+      why === 'used'      ? 'You have already used this code on this account.' :
+      why === 'notyet'    ? 'Gift courses open on 1 January 2027. Your pass will work from then.' :
+      why === 'giftmismatch' ? 'This gift pass belongs to a different email or course. Use the email you paid with and the course named in your pass message.' :
+      (why === 'format' || why === 'badsig') ? "That code doesn't look right. Check it carefully — codes look like MS-XXXX-30-XXXX-XXXX." :
+      "That code doesn't match. Check it carefully — or chat with admissions if you haven't received yours.";
+    errEl.style.display = 'block';
+    if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Unlock'; }
+  });
+});
+</script>
+<script>window.LIVELINESS={accent:"#0D8C4F",distance:14,duration:900};</script>
+<script src="assets/liveliness.js" defer></script>
+</body>
+</html>

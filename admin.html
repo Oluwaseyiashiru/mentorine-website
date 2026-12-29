@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — The Mentorine School</title>
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Admin — The Mentorine School by Ona Services">
+<meta property="og:description" content="Administrative panel for The Mentorine School by Ona Services.">
+<meta property="og:image" content="assets/og/page-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/og/page-home.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.gift-ta{width:100%;min-height:130px;padding:.7rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font:.85rem/1.5 ui-monospace,Menlo,monospace}
+.gift-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.9rem}
+.gift-table th,.gift-table td{text-align:left;padding:.45rem .4rem;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.gift-table td.code{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.gift-table td.bad{color:#B4442E}
+.admin-shell{max-width:1080px;margin:0 auto;padding:clamp(2rem,6vw,3.6rem) clamp(1.2rem,4vw,2rem)}
+.adm-bar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.adm-bar input{flex:1;min-width:200px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:inherit;font-size:.88rem}
+.adm-status{font-size:.78rem;color:var(--ink-faint);margin-bottom:1rem}
+.adm-status b{color:var(--accent);font-weight:500}
+.stu{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:.8rem;background:var(--card)}
+.stu-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.stu-name{font-family:'Fraunces',serif;font-size:1.1rem}
+.stu-meta{font-size:.82rem;color:var(--ink-soft);margin:.35rem 0 .7rem;line-height:1.6}
+.stu-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.stu-acts button{border:1px solid var(--line);background:none;color:var(--ink-soft);border-radius:var(--r-sm);padding:.45rem .9rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.78rem}
+.stu-acts button:hover{border-color:var(--accent);color:var(--accent)}
+.pill{font-size:.66rem;letter-spacing:2px;text-transform:uppercase;padding:.25rem .6rem;border-radius:99px;border:1px solid var(--line)}
+.pill.ok{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.pill.wait{color:var(--ink-faint)}
+.admin-shell h1{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:.4rem}
+.admin-shell .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.8rem}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:.4rem .8rem;font-size:.92rem;margin:1.1rem 0}
+.kv dt{font-size:.7rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);align-self:center}
+.kv dd{color:var(--ink)}
+.code-pill{
+  font-family:'Cinzel',serif;letter-spacing:3px;font-weight:600;font-size:1.05rem;color:var(--accent);
+  border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);border-radius:var(--r);
+  padding:.45rem .9rem;display:inline-flex;align-items:center;gap:.8rem;
+}
+.code-pill button{border:none;background:none;cursor:pointer;color:var(--ink-faint);font-size:.8rem;font-family:'DM Sans',sans-serif;letter-spacing:1px}
+.code-pill button:hover{color:var(--accent)}
+.admin-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn-quiet{border:1px solid var(--line);background:none;color:var(--ink-soft);border-radius:var(--r-sm);padding:.8rem 1.4rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem}
+.btn-quiet:hover{border-color:var(--accent);color:var(--accent)}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:2rem;text-align:center;color:var(--ink-faint);font-size:.92rem}
+.err{display:none;font-size:.85rem;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:1.1rem;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <svg class="wm-logo" viewBox="0 0 480 149" width="97" height="30" aria-hidden="true"><use href="assets/wordmark.svg#name"/></svg>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" href="index.html">← Site</a>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-shell">
+  <!-- ADMIN LOGIN -->
+  <div id="adminLogin">
+    <div class="kicker">Admin</div>
+    <h1>Administrator <em class="ac">login</em>.</h1>
+    <p class="sub">For school staff only — generate access codes and revoke them.</p>
+    <div class="err" id="adminErr">Incorrect admin passcode.</div>
+    <div class="card" style="max-width:420px">
+      <form id="adminForm" novalidate>
+        <div class="field">
+          <label for="aPass">Admin passcode</label>
+          <input type="password" id="aPass" required placeholder="••••••••••">
+        </div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Enter admin panel <span class="arr">&rarr;</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel" style="display:none">
+    <div class="kicker">Admin · Access Codes</div>
+    <h1>Generate an <em class="ac">access code</em>.</h1>
+    <p style="max-width:640px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.2rem"><strong>A code from this page no longer opens lessons by itself.</strong> To open a course for someone, add a line in the <strong>Access</strong> tab of your Google Sheet: email, name, course, and the date it ends. They sign in with that email.</p>
+    <p class="sub">Pick the track and duration, generate the code, and send it to the student on WhatsApp. The clock starts the first time they use it.</p>
+
+    <div class="card" style="max-width:640px;margin-bottom:1.4rem">
+      <div class="field">
+        <label for="gTrack">Track</label>
+        <select id="gTrack"></select>
+        <p id="gTrackNote" style="font-size:.72rem;color:var(--ink-faint);margin-top:.4rem">Choose <b>Any track</b> to make a universal code that works for whatever track the student registered for. (Not available for ERJ — those stay locked to one course.)</p>
+      </div>
+      <div class="field">
+        <label>Duration</label>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <label class="dur-opt"><input type="radio" name="gDur" value="30" checked> 30 days <span style="color:var(--ink-faint)">· Starter</span></label>
+          <label class="dur-opt"><input type="radio" name="gDur" value="90"> 90 days <span style="color:var(--ink-faint)">· 3-Month</span></label>
+          <label class="dur-opt"><input type="radio" name="gDur" value="180"> 180 days <span style="color:var(--ink-faint)">· 6-Month</span></label>
+          <label class="dur-opt"><input type="radio" name="gDur" value="365"> 365 days <span style="color:var(--ink-faint)">· 1-Year</span></label>
+          <label class="dur-opt"><input type="radio" name="gDur" value="90" data-erj="1"> 90 days <span style="color:var(--accent)">· ERJ benefit</span></label>
+        </div>
+      </div>
+      <button class="btn" type="button" id="gMake" style="justify-content:center">Generate code <span class="arr">&rarr;</span></button>
+
+      <div id="gResult" style="display:none;margin-top:1.3rem">
+        <span class="sa-price-label" style="display:block;margin-bottom:.5rem">New access code</span>
+        <div class="code-pill"><span id="gCodeText">MS-XXXX-XX-XXXX-XXXX</span>
+          <button type="button" id="gCopy">Copy</button>
+        </div>
+        <p id="gMeta" style="font-size:.8rem;color:var(--ink-soft);margin-top:.7rem;line-height:1.6"></p>
+        <button class="btn-quiet" type="button" id="gWa" style="margin-top:.4rem">Copy WhatsApp message</button>
+      </div>
+    </div>
+
+    <!-- CHRISTMAS GIFT PASSES 2027 -->
+    <div class="card" style="max-width:640px;margin-bottom:1.4rem">
+      <div class="kicker" style="margin-bottom:.5rem">Christmas Gift passes · 2027</div>
+      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:1rem">For people who claimed on the <a class="link-quiet" href="YourGiftforChristmas/" target="_blank">/YourGiftforChristmas</a> form. A pass opens <b>one course</b> for <b>one email</b>, and only works from <b>1 January to 1 December 2027</b>. Use the exact email and course from their form.</p>
+      <div class="field"><label for="xEmail">Learner's email</label><input id="xEmail" type="email" placeholder="learner@example.com" style="width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:inherit"></div>
+      <div class="field"><label for="xTrack">Course</label><select id="xTrack"></select></div>
+      <button class="btn" type="button" id="xMake" style="justify-content:center">Make gift pass <span class="arr">&rarr;</span></button>
+      <div id="xResult" style="display:none;margin-top:1.3rem">
+        <div class="code-pill"><span id="xCodeText"></span><button type="button" id="xCopy">Copy</button></div>
+        <p id="xMeta" style="font-size:.8rem;color:var(--ink-soft);margin-top:.7rem;line-height:1.6"></p>
+        <button class="btn-quiet" type="button" id="xWa" style="margin-top:.4rem">Copy message for WhatsApp / email</button>
+      </div>
+
+      <details style="margin-top:1.4rem">
+        <summary style="cursor:pointer;font-size:.88rem;color:var(--navy)">Many at once: paste from your Tally responses</summary>
+        <p style="font-size:.8rem;color:var(--ink-soft);margin:.7rem 0">One person per line: <code>email, course</code>. The course can be its name as on the site (e.g. <i>Data Analyst</i>) or its short name (e.g. <i>data-analyst</i>). You can paste straight from a spreadsheet (tab-separated works too).</p>
+        <textarea id="xBulk" class="gift-ta" placeholder="ada@example.com, Data Analyst&#10;bola@example.com, Front-end Web Developer"></textarea>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem">
+          <button class="btn" type="button" id="xBulkMake" style="justify-content:center">Make all passes <span class="arr">&rarr;</span></button>
+          <button class="btn-quiet" type="button" id="xBulkCopy" hidden>Copy as spreadsheet rows</button>
+        </div>
+        <div id="xBulkOut"></div>
+      </details>
+    </div>
+
+    <!-- REVOKE -->
+    <div class="card" style="max-width:640px">
+      <div class="kicker" style="margin-bottom:.5rem">Revoke a code</div>
+      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:.8rem">Paste a code to kill it early (before its days run out). It stops working on this browser immediately. To revoke it for everyone, add it to the <code>REVOKED</code> list in <code>app.js</code> and redeploy.</p>
+      <div class="adm-bar">
+        <input type="text" id="rCode" placeholder="MS-DATA-30-XXXX-XXXX">
+        <button class="btn-quiet" id="rDo" type="button">Revoke</button>
+      </div>
+      <div id="rList" style="font-size:.82rem;color:var(--ink-soft);line-height:1.9"></div>
+    </div>
+
+    <div class="admin-actions">
+      <button class="btn-quiet" type="button" id="admOut">Sign out</button>
+    </div>
+  </div>
+</div>
+
+
+<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span>
+    <span class="soc"><a href="https://www.instagram.com/thementorineschool" target="_blank" rel="noopener" aria-label="The Mentorine School on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg></a><a href="https://www.facebook.com/thementorineschool" target="_blank" rel="noopener" aria-label="The Mentorine School on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.4-1.7 1.8-1.7h1.5V4.2S15.5 4 14.2 4c-2.7 0-4.4 1.6-4.4 4.5v2.3H6.9V14h2.9v8h3.7Z"/></svg></a></span></div></footer>
+<script src="assets/app.js"></script>
+<style>
+.dur-opt{border:1px solid var(--line);border-radius:var(--r-sm);padding:.5rem .9rem;cursor:pointer;font-size:.85rem;color:var(--ink-soft)}
+.dur-opt input{margin-right:.4rem}
+.rev-item{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--line);padding:.4rem 0}
+.rev-item button{border:none;background:none;color:var(--ink-faint);cursor:pointer;font-size:.75rem;font-family:'DM Sans',sans-serif}
+.rev-item button:hover{color:var(--accent)}
+</style>
+<script>
+(function(){
+  var WA = "https://wa.me/message/OF4HWNSJM6ZTK1";
+
+  /* ---- login ---- */
+  document.getElementById('adminForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var key = document.getElementById('aPass').value;
+    if (MS.adminAuth(key)) { openPanel(); }
+    else { document.getElementById('adminErr').style.display='block'; }
+  });
+  function openPanel(){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    fillTracks(); renderRevoked(); syncErjLock();
+  }
+  document.getElementById('admOut').addEventListener('click', function(){
+    document.getElementById('adminPanel').style.display='none';
+    document.getElementById('adminLogin').style.display='block';
+    document.getElementById('aPass').value='';
+  });
+
+  /* ---- track dropdown ---- */
+  function fillTracks(){
+    var sel = document.getElementById('gTrack');
+    var html = '<option value="ANY">Any track (universal code)</option>';
+    MS.CATALOGUE.forEach(function(cat){
+      html += '<optgroup label="'+cat.label+'">';
+      cat.tracks.forEach(function(t){
+        html += '<option value="'+t.slug+'">'+t.name+'</option>';
+      });
+      html += '</optgroup>';
+    });
+    sel.innerHTML = html;
+  }
+
+  function erjSelected(){
+    var r = document.querySelector('input[name=gDur]:checked');
+    return !!(r && r.getAttribute('data-erj') === '1');
+  }
+
+  /* ERJ codes MUST be locked to one track — disable "Any track" when ERJ is
+     the chosen duration, so a free code can never be course-switchable. */
+  function syncErjLock(){
+    var sel = document.getElementById('gTrack');
+    var anyOpt = sel.querySelector('option[value="ANY"]');
+    var note = document.getElementById('gTrackNote');
+    if (erjSelected()){
+      if (anyOpt) anyOpt.disabled = true;
+      if (sel.value === 'ANY'){ sel.selectedIndex = 1; } // jump to first real track
+      if (note) note.innerHTML = '<b style="color:var(--accent)">ERJ codes are locked to one track.</b> Pick the exact track ERJ assigned this participant — the code will only ever work for that course.';
+    } else {
+      if (anyOpt) anyOpt.disabled = false;
+      if (note) note.innerHTML = 'Choose <b>Any track</b> to make a universal code that works for whatever track the student registered for. (Not available for ERJ — those stay locked to one course.)';
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=gDur]'), function(r){
+    r.addEventListener('change', syncErjLock);
+  });
+
+
+  /* ---- Christmas Gift passes 2027 ---- */
+  (function(){
+    var SITE = 'https://thementorineschool.com/';
+    var sel = document.getElementById('xTrack');
+    sel.innerHTML = MS.CATALOGUE.map(function(c){ return '<optgroup label="'+c.label+'">' + c.tracks.map(function(t){ return '<option value="'+t.slug+'">'+t.name+'</option>'; }).join('') + '</optgroup>'; }).join('');
+    function link(slug, email, code){ return SITE + 'access.html?via=gift&course=' + encodeURIComponent(slug) + '&email=' + encodeURIComponent(email) + '&code=' + encodeURIComponent(code); }
+    function message(name, slug, email, code){
+      return "Merry Christmas! 🎄 Your Mentorine gift pass is ready.\n\n" +
+        "Course: " + name + "\nEmail: " + email + "\nGift pass: " + code + "\n\n" +
+        "Your course opens on 1 January 2027 and stays open until 1 December 2027.\n\n" +
+        "From 1 January, open this link, create a password and your course opens:\n" + link(slug, email, code) + "\n\n" +
+        "The pass works only with this email and this course. One step at a time — give 2027 your best. 💚";
+    }
+    // Common ways people name a course (as in the Christmas post) -> the site's course
+    var ALIAS = {
+      'ui/ux design':'product-designer','ui/ux':'product-designer','ui ux design':'product-designer','ux design':'product-designer','ui design':'product-designer','product design':'product-designer',
+      'data analysis':'data-analyst','data analytics':'data-analyst','data science':'data-scientist',
+      'digital marketing':'digital-marketer','project management':'project-manager','product management':'product-manager',
+      'social media management':'social-media-manager','social media marketing':'social-media-manager','graphic design':'graphic-designer',
+      'video editing':'video-editor','copywriting':'copywriter','seo':'seo-specialist','cybersecurity':'cybersecurity-analyst','cyber security':'cybersecurity-analyst',
+      'customer support':'customer-support','customer service':'customer-support','email marketing':'email-marketer','content creation':'content-creator',
+      'prompt engineering':'ai-prompt-engineer','machine learning':'ml-engineer','brand design':'brand-designer','motion graphics':'motion-designer',
+      'business analysis':'business-analyst','operations management':'operations-manager','web development':'fullstack-developer',
+      'frontend development':'frontend-developer','front-end development':'frontend-developer','backend development':'backend-developer','back-end development':'backend-developer',
+      'mobile app development':'mobile-developer','excel':'microsoft-office','ms office':'microsoft-office','git':'git-github','github':'git-github'
+    };
+    function findCourse(txt){
+      var k = String(txt || '').trim().toLowerCase().replace(/[‐–—]/g,'-').replace(/\s+/g,' ');
+      if (!k) return { t:null, why:'No course given' };
+      var all = MS.allTracks(), slugged = k.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      var plain = function(x){ return x.toLowerCase().replace(/\s*\(.*?\)/g,'').replace(/[‐–—]/g,'-').trim(); };
+      for (var i=0;i<all.length;i++){ var t = all[i];
+        if (t.slug === k || (k.indexOf(' ') === -1 && t.slug === slugged) || t.name.toLowerCase() === k || plain(t.name) === plain(k)) return { t:t }; }
+      if (ALIAS[k]) return { t: MS.findTrack(ALIAS[k]) };
+      // every word they typed appears in exactly one course name
+      var words = plain(k).split(/[^a-z0-9.+#]+/).filter(Boolean);
+      var hits = all.filter(function(t){ var n = t.name.toLowerCase() + ' ' + t.slug; return words.every(function(w){ return n.indexOf(w) !== -1; }); });
+      if (hits.length === 1) return { t:hits[0] };
+      if (hits.length > 1) return { t:null, why:'"' + txt.trim() + '" could be: ' + hits.map(function(h){ return h.name; }).join(' / ') + '. Type the exact one.' };
+      return { t:null, why:'Course not found: "' + txt.trim() + '". Use the name as on the site.' };
+    }
+    var last = null;
+    document.getElementById('xMake').addEventListener('click', function(){
+      var email = document.getElementById('xEmail').value.trim().toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { alert('Enter the learner\'s email exactly as on their gift form.'); return; }
+      var t = MS.findTrack(sel.value), code = MS.mintGiftCode(t.slug, email);
+      last = { t:t, email:email, code:code };
+      document.getElementById('xCodeText').textContent = code;
+      document.getElementById('xMeta').innerHTML = '<b>' + t.name + '</b> &middot; ' + email + ' &middot; opens 1 Jan 2027, ends 1 Dec 2027 &middot; works only for this email and course.';
+      document.getElementById('xResult').style.display = 'block';
+    });
+    document.getElementById('xCopy').addEventListener('click', function(){
+      if (!last) return; navigator.clipboard.writeText(last.code); var b=this; b.textContent='Copied ✓'; setTimeout(function(){b.textContent='Copy';},1500);
+    });
+    document.getElementById('xWa').addEventListener('click', function(){
+      if (!last) return; navigator.clipboard.writeText(message(last.t.name, last.t.slug, last.email, last.code));
+      var b=this; b.textContent='Message copied ✓'; setTimeout(function(){b.textContent='Copy message for WhatsApp / email';},1800);
+    });
+    var rows = [];
+    document.getElementById('xBulkMake').addEventListener('click', function(){
+      rows = [];
+      document.getElementById('xBulk').value.split(/\r?\n/).forEach(function(line){
+        if (!line.trim()) return;
+        var parts = line.split(/\t|,/), email = (parts.shift() || '').trim().toLowerCase(), course = parts.join(',').trim();
+        if (/^e-?mail$/.test(email)) return; // header row
+        var f = findCourse(course), t = f.t, okEmail = /^\S+@\S+\.\S+$/.test(email);
+        rows.push(t && okEmail ? { email:email, t:t, code: MS.mintGiftCode(t.slug, email) }
+                               : { email:email, bad: !okEmail ? 'Email looks wrong' : f.why });
+      });
+      var esc = function(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+      var good = rows.filter(function(r){ return !r.bad; }).length;
+      document.getElementById('xBulkOut').innerHTML = '<p style="font-size:.8rem;margin-top:.8rem">' + good + ' pass' + (good===1?'':'es') + ' made' + (rows.length-good ? ', <b style="color:#B4442E">' + (rows.length-good) + ' need fixing</b>' : '') + '.</p>' +
+        '<table class="gift-table"><tr><th>Email</th><th>Course</th><th>Gift pass</th><th></th></tr>' + rows.map(function(r, i){
+          return r.bad ? '<tr><td>'+esc(r.email)+'</td><td class="bad" colspan="3">'+esc(r.bad)+'</td></tr>'
+            : '<tr><td>'+esc(r.email)+'</td><td>'+esc(r.t.name)+'</td><td class="code">'+r.code+'</td><td><button class="btn-quiet" style="padding:.3rem .6rem;font-size:.75rem" data-i="'+i+'" type="button">Copy message</button></td></tr>';
+        }).join('') + '</table>';
+      document.getElementById('xBulkCopy').hidden = !good;
+    });
+    document.getElementById('xBulkOut').addEventListener('click', function(e){
+      var i = e.target.getAttribute('data-i'); if (i === null) return;
+      var r = rows[+i]; navigator.clipboard.writeText(message(r.t.name, r.t.slug, r.email, r.code));
+      e.target.textContent = 'Copied ✓';
+    });
+    document.getElementById('xBulkCopy').addEventListener('click', function(){
+      var out = 'Email\tCourse\tGift pass\tActivation link\n' + rows.filter(function(r){ return !r.bad; }).map(function(r){
+        return [r.email, r.t.name, r.code, link(r.t.slug, r.email, r.code)].join('\t'); }).join('\n');
+      navigator.clipboard.writeText(out); var b=this; b.textContent='Copied ✓ — paste into a sheet'; setTimeout(function(){b.textContent='Copy as spreadsheet rows';},2000);
+    });
+  })();
+
+  /* ---- generate ---- */
+  var lastCode = '', lastDays = 30, lastTrackName = '', lastErj = false;
+  document.getElementById('gMake').addEventListener('click', function(){
+    var slug = document.getElementById('gTrack').value;
+    var days = parseInt(document.querySelector('input[name=gDur]:checked').value, 10);
+    var isErj = erjSelected();
+    // Guardrail: an ERJ code can never be a universal (ANY) code.
+    if (isErj && slug === 'ANY'){
+      alert('ERJ codes must be locked to a specific track. Please choose the track ERJ assigned this participant.');
+      return;
+    }
+    var tag = (slug === 'ANY') ? 'ANY' : MS.trackTag(slug);
+    var code = MS.mintCode(tag, days);
+    lastCode = code; lastDays = days; lastErj = isErj;
+    lastTrackName = (slug === 'ANY') ? 'any track' :
+      (MS.findTrack(slug) ? MS.findTrack(slug).name : slug);
+    document.getElementById('gCodeText').textContent = code;
+    document.getElementById('gMeta').innerHTML =
+      'Track: <b>'+lastTrackName+'</b> &middot; Valid <b>'+days+' days</b> from first use'+
+      (isErj ? ' &middot; <b style="color:var(--accent)">ERJ Foundation benefit (course-locked)</b>' : '')+' &middot; '+
+      'This code is unique and self-verifying — no internet needed to check it.';
+    document.getElementById('gResult').style.display='block';
+  });
+
+  document.getElementById('gCopy').addEventListener('click', function(){
+    navigator.clipboard.writeText(lastCode);
+    this.textContent = 'Copied ✓'; var b=this; setTimeout(function(){b.textContent='Copy';},1500);
+  });
+
+  document.getElementById('gWa').addEventListener('click', function(){
+    var opener = lastErj
+      ? "Hi! Welcome to your ERJ Foundation career-development benefit ✅\n\nYour 90-day access to The Mentorine School is ready. Here is your unique access code for the "+lastTrackName+" track (this code works only for this track):"
+      : "Hi! Your payment is confirmed ✅\n\nHere is your unique access code for the "+lastTrackName+" track:";
+    var msg = opener+"\n\n"+
+      "    "+lastCode+"\n\n"+
+      "Go to thementorineschool.com, "+(lastErj ? "register with your name + email, open the "+lastTrackName+" track" : "open your track")+", and enter this code to unlock everything. "+
+      "It stays active for "+lastDays+" days from the moment you first use it. Welcome aboard! 💚";
+    navigator.clipboard.writeText(msg);
+    this.textContent = 'WhatsApp message copied ✓';
+    var b=this; setTimeout(function(){b.textContent='Copy WhatsApp message';},1800);
+  });
+
+  /* ---- revoke ---- */
+  document.getElementById('rDo').addEventListener('click', function(){
+    var c = document.getElementById('rCode').value.trim();
+    if(!c) return;
+    MS.revoke(c);
+    document.getElementById('rCode').value='';
+    renderRevoked();
+  });
+  function renderRevoked(){
+    var list = MS.revokedList();
+    var box = document.getElementById('rList');
+    if(!list.length){ box.innerHTML = '<span style="color:var(--ink-faint)">No codes revoked yet.</span>'; return; }
+    box.innerHTML = list.map(function(c){
+      return '<div class="rev-item"><span style="font-family:monospace">'+c+'</span>'+
+             '<button data-code="'+c+'">Un-revoke</button></div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function(btn){
+      btn.addEventListener('click', function(){ MS.unrevoke(btn.dataset.code); renderRevoked(); });
+    });
+  }
+})();
+</script>
+</body>
+</html>
